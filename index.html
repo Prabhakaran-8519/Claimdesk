@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- AI Leadership Accelerator, Block 5 capstone. Skeleton v1.1.
+  Edit only: (1) text between SLOT n START and SLOT n END markers,
+  (2) the YOUR DECISIONS data block in the script. Never edit the style block
+  or anything below the ENGINE line. Fictional case only: no real company
+  data, personal data or API keys. This file and your site are public. -->
+<title>Geo Insurance | AI claims intake for Anvaya General Insurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F8FA;--card:#fff;--ink:#101828;--muted:#667085;--line:#E4E7EC;--sig:#F2B705;--sig-s:#FFF5D1;--fast:#1E8A5A;--fast-s:#DDF2E7;--sur:#2D5BD0;--sur-s:#E1E9FB;--al:#C73A3A;--al-s:#FBE4E4;--ai:#6B4FBB;--ai-s:#ECE7F8;--lat:#8A93A8;--lat-s:#EEF0F4;--f:'Geist',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--m:'Geist Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--f);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}:focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}@media (max-width:640px){.wrap{padding:0 18px}}
+h1,h2,h3{font-weight:600;line-height:1.1;letter-spacing:-.025em}h1{font-size:clamp(34px,4.4vw,54px);letter-spacing:-.035em}h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch}h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+p{max-width:68ch}.lede{font-size:19px;color:var(--muted);margin-top:16px}.small{font-size:14px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:40;background:rgba(247,248,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none}
+.nl{display:flex;gap:26px;font-size:15px}.nl a{text-decoration:none;color:var(--muted)}.nl a:hover{color:var(--ink)}@media (max-width:820px){.nl{display:none}}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font:500 15px var(--f);text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}.btn.p{background:var(--ink);color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:40px}.sn{font-weight:500;font-size:14px;color:var(--muted);padding-top:10px;border-top:1px solid var(--ink);align-self:start}@media (max-width:700px){.sh{grid-template-columns:1fr;gap:12px}.sn{width:80px}}
+.hero{padding:64px 0 72px;background:var(--card)}.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}@media (max-width:960px){.hg{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:14px;font-weight:500;background:var(--sig-s);border:1px solid var(--sig);padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line)}.stat{padding:18px 18px 0 0}.stat+.stat{padding-left:18px;border-left:1px solid var(--line)}.stat b{display:block;font-size:32px;font-weight:600;line-height:1.1;letter-spacing:-.02em}.stat span{font-size:14px;color:var(--muted)}@media (max-width:520px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.live{background:#101828;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px 22px 16px;color:#98A2B3;font:11px var(--m)}
+.live-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.live svg{width:100%;height:auto;display:block}
+.live-l{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}.live-l i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.base{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px 0 48px}.base div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}.base b{font-size:38px;font-weight:600;display:block;line-height:1.05;letter-spacing:-.02em}@media (max-width:760px){.base{grid-template-columns:1fr}}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}.cap{padding:24px}.cap+.cap{border-left:1px solid var(--line)}.cap h3{margin-bottom:10px}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;margin-bottom:14px}.c-ai{background:var(--ai-s);color:var(--ai)}.c-al{background:var(--al-s);color:var(--al)}.c-ru{background:var(--sig-s);color:#7a5b00}
+@media (max-width:900px){.caps{grid-template-columns:1fr 1fr}.cap:nth-child(3){border-left:0}.cap:nth-child(n+3){border-top:1px solid var(--line)}}@media (max-width:560px){.caps{grid-template-columns:1fr}.cap+.cap{border-left:0;border-top:1px solid var(--line)}}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}blockquote{font-size:19px;line-height:1.45;border-left:3px solid var(--sig);padding-left:18px}cite{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:10px}@media (max-width:760px){.qs{grid-template-columns:1fr}}
+.view{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:28px}.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.tg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}.tg button{border:0;background:transparent;font:500 14px var(--f);padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--muted)}.tg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.arch{display:grid;grid-template-columns:130px 1fr 150px;gap:10px 16px}.ln{font-size:14px;font-weight:500;color:var(--muted);align-self:center}.row{display:flex;gap:10px;flex-wrap:wrap}
+.box{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:62px}.box b{display:block;font-size:15px;font-weight:600}.box span{font-size:13px;color:var(--muted)}.box.gw{flex-basis:100%;min-height:0;padding:7px 12px}
+.band{grid-column:3;grid-row:1/span 4;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}.band b{display:block;font-size:15px;margin-bottom:8px}.band li{list-style:none;padding:3px 0;color:var(--muted)}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:18px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid}
+@media (max-width:760px){.arch{grid-template-columns:1fr}.band{grid-column:auto;grid-row:auto}}
+.eng{display:flex;overflow-x:auto;padding-bottom:6px}.st{flex:1 0 150px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);position:relative;margin-right:26px}.st:last-child{margin-right:0}.st:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:18px;height:1px;background:var(--muted)}
+.st.ai{border-color:var(--ai);background:var(--ai-s)}.st.ru{border-color:var(--ink)}.st.pe{border-color:var(--sur);background:var(--sur-s)}.st b{display:block;font-size:15px;font-weight:600}.st span{font-size:13px;color:var(--muted)}
+.why{margin-top:20px;background:var(--sig-s);border-radius:12px;padding:16px 18px;font-size:16px}
+.tr{display:grid;gap:10px}.turn{display:grid;grid-template-columns:130px 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}.turn .w{background:var(--paper);padding:12px;font-size:14px;font-weight:500;border-right:1px solid var(--line)}.turn pre{padding:12px 14px;font:13px/1.5 var(--m);white-space:pre-wrap;word-break:break-word}.turn.mo .w{background:var(--ai-s);color:var(--ai)}.turn.ru .w{background:var(--ink);color:#fff}@media (max-width:640px){.turn{grid-template-columns:1fr}.turn .w{border-right:0;border-bottom:1px solid var(--line)}}
+.om{display:grid;grid-template-columns:1fr 2fr;gap:28px;margin-bottom:44px}.oms{background:var(--ink);color:#fff;border-radius:18px;padding:26px}.oms h3{margin:6px 0 12px}.oms p{color:#C9D1E3;font-size:16px}
+.omb{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}.omb div{padding:16px 18px;border-bottom:1px solid var(--line)}.omb div:nth-child(odd){border-right:1px solid var(--line)}.omb div:nth-last-child(-n+2){border-bottom:0}.omb b{display:block;font-size:15px;margin-bottom:4px}.omb span{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.om{grid-template-columns:1fr}.omb{grid-template-columns:1fr}.omb div:nth-child(odd){border-right:0}.omb div:nth-last-child(2){border-bottom:1px solid var(--line)}}
+.rm{display:grid;grid-template-columns:repeat(3,1fr)}.ph{padding:0 22px 0 0}.ph+.ph{padding-left:22px;border-left:1px dashed var(--line)}.ph .wh{font-size:14px;font-weight:500;color:var(--muted)}.ph h3{margin:4px 0 12px}.ph ul{padding-left:18px;font-size:15px}.ph li{margin-bottom:6px}
+.gate{margin-top:16px;background:var(--sig-s);border:1px solid var(--sig);border-radius:8px;padding:10px 12px;font-size:14px}.gate b{display:block}
+@media (max-width:860px){.rm{grid-template-columns:1fr;gap:28px}.ph+.ph{border-left:0;padding-left:0;border-top:1px dashed var(--line);padding-top:24px}}
+#try{background:var(--card)}.pr{display:grid;grid-template-columns:320px 1fr;gap:28px}@media (max-width:900px){.pr{grid-template-columns:1fr}}
+.pk{display:grid;gap:10px;align-content:start}.cl{display:grid;grid-template-columns:44px 1fr;gap:12px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px;cursor:pointer;font-family:var(--f);color:var(--ink)}
+.cl .ic{width:44px;height:44px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-size:22px;border:1px solid var(--line)}.cl b{display:block;font-size:16px;font-weight:600}.cl span{font-size:13px;color:var(--muted)}.cl[aria-pressed="true"]{border-color:var(--ink);background:var(--card);box-shadow:0 0 0 3px #EEF1F6}
+.rr{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}.stt{font-size:14px;color:var(--muted)}
+.con{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--paper);min-height:420px}.emp{display:grid;place-items:center;min-height:380px;text-align:center;color:var(--muted)}
+.sg{border-bottom:1px solid var(--line);padding:14px 0}.sg:first-child{padding-top:0}.sg:last-child{border-bottom:0}.sg h4{font-size:15px;font-weight:600;display:flex;gap:10px;align-items:center;margin-bottom:8px}.sg h4 i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:500 13px var(--f)}.sg.pd{opacity:.35}
+.fd{display:grid;grid-template-columns:210px 1fr 60px;gap:10px;align-items:center;font-size:14px;padding:4px 0}.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;transition:width .6s ease}.cf{font-weight:500;text-align:right}@media (max-width:560px){.fd{grid-template-columns:1fr 60px}.fd .bar{grid-column:1/-1;order:3}}
+.rs{font-size:14px;padding:6px 10px;border-radius:8px;margin:4px 0;background:var(--card);border:1px solid var(--line)}.rs.fl{border-color:var(--al);background:var(--al-s)}.rs.ok{border-color:var(--fast);background:var(--fast-s)}
+.oc{border-radius:12px;padding:16px 18px;margin-top:6px;border:1px solid}.oc b{font-size:18px;display:block;margin-bottom:4px;font-weight:600}.o-fast{border-color:var(--fast);background:var(--fast-s)}.o-survey{border-color:var(--sur);background:var(--sur-s)}.o-review{border-color:var(--al);background:var(--al-s)}.o-resubmit{border-color:var(--sig);background:var(--sig-s)}
+.rl{margin-top:16px;font-size:13px;color:var(--muted)}
+.imp{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--ink)}.imp div{padding:18px 16px 0 0}.imp div+div{padding-left:16px;border-left:1px solid var(--line)}.imp b{font-size:34px;font-weight:600;display:block;line-height:1.1;letter-spacing:-.02em}.imp span{font-size:14px;color:var(--muted)}@media (max-width:760px){.imp{grid-template-columns:1fr 1fr}.imp div:nth-child(3){border-left:0;padding-left:0}}
+footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}footer p{max-width:80ch;margin-bottom:8px}
+body.skeleton .slot{outline:2px dashed var(--sig);outline-offset:8px;position:relative;border-radius:6px}body.skeleton .slot::before{content:attr(data-slot);position:absolute;top:-30px;right:0;background:var(--sig);color:var(--ink);font:600 12px var(--f);padding:2px 10px;border-radius:999px;z-index:5;white-space:nowrap}body.skeleton .dec{background:var(--sig-s);border-radius:4px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 18H11L16 8H25" fill="none" stroke="#101828" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 18L16 22H25" fill="none" stroke="#F2B705" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<!-- SLOT 0 START: product name --><span class="dec">Geo Insurance</span><!-- SLOT 0 END --></a>
+<div class="nl"><a href="#use-case">Use case</a><a href="#architecture">Architecture</a><a href="#roadmap">Operating model and roadmap</a></div>
+<a class="btn p" href="#try">Try it</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap hg">
+<!-- SLOT 1 START: hero -->
+<div class="slot" data-slot="Slot 1: hero (prompt A)">
+<span class="tag">AI Transformation Plan: insurance capstone</span>
+<h1><span class="dec">Geo Insurance</span> gets every motor claim decision-ready.</h1>
+<p class="lede">Geo Insurance reads every garage estimate, registration certificate, licence and damage photo, checks them against the policy wording, and routes each claim to the right person. It never rejects a claim or sets an amount: a handler or surveyor makes every decision.</p>
+<div class="acts"><a class="btn p" href="#try">Run a sample claim</a><a class="btn" href="#architecture">See the architecture</a></div>
+<div class="stats"><div class="stat"><b>9 days</b><span>average fast-path cycle time today</span></div><div class="stat"><b>22%</b><span>of claims ask again for documents already held</span></div><div class="stat"><b class="dec">7 days</b><span>your day-90 target for the pilot hub</span></div></div>
+</div>
+<!-- SLOT 1 END -->
+<div class="live" aria-label="Animated example of claims being read and routed">
+<div class="live-h"><span>Live claim routing</span><span id="lv-s">Reading claim</span></div>
+<svg id="lv" viewBox="0 0 460 170" role="img" aria-label="A claim is read by AI, checked against the survey threshold, and routed to a handler or a surveyor"></svg>
+<div class="live-l"><span><i style="background:#5DCAA5"></i>fast path: handler decides</span><span><i style="background:#85B7EB"></i>surveyor path: within 24 h</span></div>
+</div>
+</div></header>
+
+<main>
+<section id="use-case"><div class="wrap"><div class="sh"><div class="sn">Use case</div><div>
+<!-- SLOT 2 START: use case -->
+<div class="slot" data-slot="Slot 2: use case (prompt A)">
+<h2>Handlers spend their time chasing paperwork, not deciding claims.</h2>
+<p class="lede">Today every estimate is checked by hand, more than one claim in five asks customers again for documents Anvaya already holds, and surveyor backlogs build up. Geo Insurance does the reading, checking and routing, so each file reaches a person ready to decide. The decision, the amount and any rejection stay with a handler or surveyor.</p>
+<p class="small"><b>Council score:</b> <span class="dec">V4 × F4 × (6 − R3) = 48, Pilot. Value 4: a measured saving in cycle time and handler minutes, and strategic for claims. Feasibility 4: document AI is a proven pattern, the data exists and the platform is shared. Risk 3: customers see the outcome, but a person approves every decision.</span></p>
+<div class="base"><div><b>30,000</b><span class="small">motor claims a month across four hubs</span></div><div><b>45 min</b><span class="small">handler time per fast-path file today</span></div><div><b>6%</b><span class="small">of surveyor-path claims miss the 24-hour allocation</span></div></div>
+<div class="caps">
+<div class="cap"><span class="chip c-ai">AI</span><h3>Understand</h3><p class="small">Reads estimates, registration certificates, licences and photos, with a confidence score on every field. When a field is unclear, it asks for a clearer copy instead of guessing.</p></div>
+<div class="cap"><span class="chip c-ai">AI</span><h3>Check the wording</h3><p class="small">Finds the policy clause that applies and cites it, so the handler can check the wording for themselves.</p></div>
+<div class="cap"><span class="chip c-al">Data science</span><h3>Score the risk</h3><p class="small">Flags possible fraud, such as reused photos or inflated bills, with reasons a person can check. A flag never rejects a claim.</p></div>
+<div class="cap"><span class="chip c-ru">Rules</span><h3>Route by value</h3><p class="small">Claims under ₹50,000 go to a handler on the fast path. At ₹50,000 or more, a licensed surveyor is allocated within 24 hours.</p></div>
+</div>
+<div class="qs"><blockquote>"The file arrives with the fields read, the clause cited and any flags explained. I still make the call, but now I spend my time deciding instead of retyping."<cite>Composite persona: Priya Deshmukh, claims handler, Pune hub</cite></blockquote><blockquote>"I uploaded my estimate once and nobody asked me for my RC again. A real person approved my repair, and I was told why."<cite>Composite persona: Rohan Mehta, car owner</cite></blockquote></div>
+</div>
+<!-- SLOT 2 END -->
+</div></div></div></section>
+
+<section id="architecture"><div class="wrap">
+<div class="sh"><div class="sn">Architecture</div><div><h2>Designed as a system, with a person at every decision.</h2><p class="lede">The whole system, the claims engine inside it, and one model call traced end to end.</p></div></div>
+<div class="view"><div class="vh"><div><h3>View 1: the system in six boxes</h3><p class="small">Six boxes from request to result, and a band that watches them all. Switch the colouring to see when each part goes live.</p></div>
+<div class="tg" role="group" aria-label="Colour the diagram by"><button type="button" data-m="layer" aria-pressed="true">By layer</button><button type="button" data-m="phase" aria-pressed="false">By go-live phase</button></div></div>
+<div class="arch" id="arch"></div><div class="lg" id="lg"></div></div>
+<div class="view">
+<!-- SLOT 3 START: engine -->
+<div class="slot" data-slot="Slot 3: engine (prompt B)">
+<div class="vh"><div><h3>View 2: inside the claims engine</h3><p class="small">Purple steps are AI. Dark outlines are deterministic rules. Blue is a person.</p></div></div>
+<div class="eng"><div class="st"><b>Claim received</b><span>garage portal</span></div><div class="st ai"><b>Read documents</b><span>fields and confidence</span></div><div class="st ai"><b>Check wording</b><span>RAG, cited clause</span></div><div class="st ru"><b>Rules engine</b><span>registration matches the policy; policy in force on the loss date; parts plus labour equals the total</span></div><div class="st ru"><b>Router</b><span>threshold and confidence floor</span></div><div class="st pe"><b>Handler or surveyor</b><span>decides</span></div></div>
+<p class="why"><b>Why the rules engine matters:</b> The model reads the documents and interprets the wording, but it never decides anything. Fixed rules, which give the same answer every time and can be audited, make the checks that feed routing, and a handler or surveyor makes the decision.</p>
+</div>
+<!-- SLOT 3 END -->
+</div>
+<div class="view">
+<!-- SLOT 4 START: model call -->
+<div class="slot" data-slot="Slot 4: model call (prompt B)">
+<div class="vh"><div><h3>View 3: one model call, traced</h3><p class="small">Illustrative trace for one garage estimate. No real data.</p></div></div>
+<div class="tr"><div class="turn"><div class="w">System prompt</div><pre>You read motor claim documents for Anvaya General Insurance.
+Extract the requested fields and give a confidence from 0 to 1 for each.
+Never state a value that is not visible in the document.
+Do not judge coverage, fraud or the amount payable. Do not approve or reject.
+A handler or surveyor decides.</pre></div>
+<div class="turn"><div class="w">Context</div><pre>Document: garage estimate, estimate_PNQ_2231.pdf (fictional)
+Fields: registration, policy number, parts total, labour total, estimate total
+Policy clause (retrieved): Own damage: front bumper and headlamp covered. ₹1,000 compulsory deductible applies.
+Scanned text: ... Reg MH 12 KD 4471 ... Parts ₹29,650 ... Labour ₹8,750 ... Total ₹38,400 ...</pre></div>
+<div class="turn mo"><div class="w">Model: tool call</div><pre>extract_fields({
+  registration:   "MH 12 KD 4471"   confidence 0.97
+  policy_number:  "AV-MOT-5582019"  confidence 0.98
+  parts_total:    29650             confidence 0.93
+  labour_total:   8750              confidence 0.91
+  estimate_total: 38400             confidence 0.95
+})</pre></div>
+<div class="turn ru"><div class="w">Rules engine</div><pre>validate_fields()
+pass  Registration matches policy AV-MOT-5582019
+pass  Policy in force on the loss date
+pass  Parts ₹29,650 + labour ₹8,750 = total ₹38,400
+pass  Every field above the confidence floor of 0.70
+Flags: none. Estimate under ₹50,000: route to fast path, handler decides.</pre></div>
+<div class="turn mo"><div class="w">Model: output</div><pre>Summary for the handler (not a decision)
+Vehicle MH 12 KD 4471, policy AV-MOT-5582019.
+Garage estimate ₹38,400: parts ₹29,650, labour ₹8,750.
+Clause to check: own damage, front bumper and headlamp; ₹1,000 compulsory deductible.
+All fields read clearly (lowest confidence 0.91). All rule checks passed.
+Next step: a handler reviews the file and decides the claim and the amount.</pre></div></div>
+</div>
+<!-- SLOT 4 END -->
+</div></div></section>
+
+<section id="roadmap"><div class="wrap">
+<div class="sh"><div class="sn">Operating model and roadmap</div><div><h2>Who runs it, under which rules, and the first 90 days.</h2></div></div>
+<!-- SLOT 5 START: operating model -->
+<div class="om slot" data-slot="Slot 5: operating model (prompt C)">
+<div class="oms"><span class="small" style="color:#C9D1E3">Org structure</span><h3>[Centralised, hub and spoke, or federated]</h3><p>[Why this org structure fits Anvaya now, and what would make you change it.]</p></div>
+<div class="omb"><div><b>Strategy and portfolio</b><span>[one line]</span></div><div><b>Governance and risk</b><span>[council, tiers, inventory]</span></div><div><b>People and roles</b><span>[owners, champions]</span></div><div><b>Delivery and platform</b><span>[gates, evals, gateway]</span></div><div><b>Run and improve</b><span>[the rhythm]</span></div><div><b>Adoption and value</b><span>[promise, metrics]</span></div></div>
+</div>
+<!-- SLOT 5 END -->
+<!-- SLOT 6 START: roadmap -->
+<div class="rm slot" data-slot="Slot 6: roadmap (prompt C)">
+<div class="ph"><span class="wh">Days 1 to 30: shadow</span><h3>[Phase name]</h3><ul><li>[Governance]</li><li>[People and adoption]</li><li>[Delivery: the thin slice]</li><li>[Value: baseline]</li></ul><div class="gate"><b>Gate 1, day 30</b>[Criteria and who decides]</div></div>
+<div class="ph"><span class="wh">Days 31 to 60: canary</span><h3>[Phase name]</h3><ul><li>[Governance]</li><li>[People and adoption]</li><li>[Delivery]</li><li>[Value]</li></ul><div class="gate"><b>Gate 2, day 60</b>[Criteria and who decides]</div></div>
+<div class="ph"><span class="wh">Days 61 to 90: gradual</span><h3>[Phase name]</h3><ul><li>[Governance]</li><li>[People and adoption]</li><li>[Delivery]</li><li>[Value]</li></ul><div class="gate"><b>Gate 3, day 90</b>[Criteria and who decides]</div></div>
+</div>
+<!-- SLOT 6 END -->
+</div></section>
+
+<section id="try"><div class="wrap">
+<div class="sh"><div class="sn">Try it</div><div><h2>Run a sample claim through the routing logic.</h2><p class="lede">Everything runs in your browser on fictional claims. Nothing is uploaded and no AI model is called. The routing rules are real: change them in the data block and the outcomes change.</p></div></div>
+<div class="pr"><div><div class="pk" id="pk" role="group" aria-label="Sample claims"></div><div class="rr"><button type="button" class="btn p" id="run" disabled>Run claim</button><span class="stt" id="stt" aria-live="polite">Pick a claim to run.</span></div><p class="rl" id="rl"></p></div>
+<div class="con" id="con" aria-live="polite"><div class="emp"><div><b>No claim running yet</b><br>Pick one of the sample claims, then run it.</div></div></div></div>
+<!-- SLOT 7 START: targets -->
+<div class="imp slot" data-slot="Slot 7: day-90 targets (prompt C)">
+<div><b class="dec">[x] days</b><span>fast-path cycle time, from 9</span></div><div><b class="dec">[x]%</b><span>documents asked again, from 22%</span></div><div><b>0</b><span>deadline breaches caused by AI</span></div><div><b class="dec">[x]%</b><span>override rate, stable for two weeks</span></div>
+</div>
+<!-- SLOT 7 END -->
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>This is a concept prototype built for an AI Leadership Accelerator capstone. Anvaya General Insurance is fictional. All claims, figures and people shown are illustrative. Regulatory references are simplified for teaching and are not legal advice.</p>
+<!-- SLOT 8 START: about you -->
+<p class="slot" data-slot="Slot 8: about you (prompt D)">Built by <span class="dec">Prabha</span> | <a href="#" class="dec">GitHub repository</a> | <a href="#" class="dec">Architecture diagram</a> | <a href="#" class="dec">Roadmap diagram</a></p>
+<!-- SLOT 8 END -->
+<p><a href="#top">Back to top</a></p>
+</div></footer>
+
+<script>
+/* YOUR DECISIONS: change values only. Keep quotes, commas and brackets. */
+const RULES = { SURVEY_THRESHOLD: 50000, CONFIDENCE_FLOOR: 0.95, FRAUD_FLAG: 0.60 };
+/* When each of the six boxes goes live: 30, 60, 90, or 0 for after day 90.
+   gin guardrails in, ctx context, gw gateway, mod the model, gout guardrails out, act actions with a person, wat watch and improve */
+const GO_LIVE = { gin: 30, ctx: 60, gw: 30, mod: 30, gout: 30, act: 60, wat: 30 };
+const SCENARIOS = [
+ { icon: "🧾", label: "Garage estimate", sub: "Clean scan, matches the policy", file: "estimate_PNQ_2231.pdf", amount: 38400,
+   fields: [["Registration","MH 12 KD 4471",0.97],["Policy number","AV-MOT-5582019",0.98],["Parts total","₹29,650",0.93],["Labour total","₹8,750",0.91]],
+   clause: "Own damage: front bumper and headlamp covered. ₹1,000 compulsory deductible applies.", covered: true, risk: 0.08, reasons: [] },
+ { icon: "🪪", label: "Registration certificate", sub: "Blurry phone photo", file: "rc_photo_2232.jpg", amount: 21500,
+   fields: [["Registration","MH 12 ?? 30?1",0.44],["Owner name","S. Kulk... (partial)",0.52],["Chassis number","unreadable",0.18]],
+   clause: "Not checked: the vehicle could not be confirmed.", covered: false, risk: 0.10, reasons: [] },
+ { icon: "📷", label: "Damage photos", sub: "Photo seen before", file: "photos_2233.zip", amount: 44900,
+   fields: [["Registration","MH 14 BT 0921",0.95],["Damage area","Front bumper, bonnet",0.88],["Estimate total","₹44,900",0.94]],
+   clause: "Own damage: bumper and bonnet covered.", covered: true, risk: 0.81,
+   reasons: ["Front-bumper photo matches claim AV-C-10442 from March 2026","Claim filed 9 days after the policy started"] },
+ { icon: "🚗", label: "Large estimate", sub: "Above the survey threshold", file: "estimate_PNQ_2234.pdf", amount: 72000,
+   fields: [["Registration","MH 12 RX 7730",0.96],["Policy number","AV-MOT-6120443",0.97],["Estimate total","₹72,000",0.95]],
+   clause: "Own damage covered; engine-protect add-on present.", covered: true, risk: 0.12, reasons: [] }
+];
+/* ENGINE v1.1 (4 scenarios, 4 routes). DO NOT EDIT BELOW THIS LINE. */
+(function(){
+const $=id=>document.getElementById(id),inr=n=>"₹"+n.toLocaleString("en-IN"),K=n=>"₹"+Math.round(n/1000)+"k",RM=matchMedia("(prefers-reduced-motion: reduce)").matches,NS="http://www.w3.org/2000/svg";
+const E=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+/* hero */
+const sv=$("lv"),ss=$("lv-s"),GX=230,CY=85,UY=38,DY=132,M="Geist Mono,monospace";
+E(sv,"line",{x1:0,y1:CY,x2:GX-18,y2:CY,stroke:"#98A2B3","stroke-opacity":.35});E(sv,"line",{x1:GX,y1:12,x2:GX,y2:158,stroke:"#fff","stroke-opacity":.1});
+const UP=`M${GX} ${CY}C${GX+30} ${CY},${GX+20} ${UY},${GX+60} ${UY}L452 ${UY}`,DN=`M${GX} ${CY}C${GX+30} ${CY},${GX+20} ${DY},${GX+60} ${DY}L452 ${DY}`;
+E(sv,"path",{d:UP,fill:"none",stroke:"#5DCAA5","stroke-opacity":.28,"stroke-dasharray":"4 4"});E(sv,"path",{d:DN,fill:"none",stroke:"#85B7EB","stroke-opacity":.3,"stroke-dasharray":"4 4"});
+const lu=E(sv,"path",{d:UP,fill:"none",stroke:"#5DCAA5","stroke-width":2,"stroke-linecap":"round"}),ld=E(sv,"path",{d:DN,fill:"none",stroke:"#85B7EB","stroke-width":2,"stroke-linecap":"round"});
+const Lu=lu.getTotalLength(),Ld=ld.getTotalLength();lu.style.strokeDasharray=Lu;ld.style.strokeDasharray=Ld;
+E(sv,"rect",{x:70,y:CY-22,width:96,height:44,rx:8,fill:"rgba(127,119,221,.12)",stroke:"#7F77DD","stroke-opacity":.7});
+E(sv,"text",{x:118,y:CY-2,"text-anchor":"middle",fill:"#E4E7EC","font-size":12,"font-family":"Geist,sans-serif"}).textContent="AI reads";
+E(sv,"text",{x:118,y:CY+13,"text-anchor":"middle",fill:"#98A2B3","font-size":9.5,"font-family":M}).textContent="files, wording, risk";
+const scan=E(sv,"rect",{x:72,y:CY-20,width:2,height:40,fill:"#AFA9EC",opacity:0});
+E(sv,"rect",{x:GX-11,y:CY-11,width:22,height:22,rx:3,transform:`rotate(45 ${GX} ${CY})`,fill:"#101828",stroke:"#EF9F27","stroke-width":1.2});
+E(sv,"text",{x:GX,y:CY-18,"text-anchor":"middle",fill:"#EF9F27","font-size":10,"font-family":M}).textContent=K(RULES.SURVEY_THRESHOLD);
+const fT=E(sv,"text",{x:452,y:UY-16,"text-anchor":"end",fill:"#98A2B3","font-size":11,"font-family":M}),sT=E(sv,"text",{x:452,y:DY+26,"text-anchor":"end",fill:"#98A2B3","font-size":11,"font-family":M});fT.textContent="handler decides";sT.textContent="surveyor decides";
+const tk=E(sv,"g",{}),tr=E(tk,"rect",{x:-22,y:-9,width:44,height:18,rx:4,fill:"#D0D5DD"}),tt=E(tk,"text",{x:0,y:4,"text-anchor":"middle","font-size":10,fill:"#101828","font-family":M});
+const am=SCENARIOS.map(s=>s.amount);let hi=0,t0=null;const es=k=>1-Math.pow(1-k,3);
+function fr(ts){if(!t0)t0=ts;const e=(ts-t0)/3600,a=am[hi],su=a>=RULES.SURVEY_THRESHOLD,p=su?ld:lu,L=su?Ld:Lu,c=su?"#85B7EB":"#5DCAA5";tt.textContent=K(a);
+ if(e<.12){tk.setAttribute("transform",`translate(${10+e/.12*50} ${CY})`);tr.setAttribute("fill","#D0D5DD");lu.style.strokeDashoffset=Lu;ld.style.strokeDashoffset=Ld;ss.textContent="Claim received";ss.style.color="#98A2B3";fT.setAttribute("fill","#98A2B3");sT.setAttribute("fill","#98A2B3");tk.style.opacity=1}
+ else if(e<.4){scan.setAttribute("opacity",.9);scan.setAttribute("x",72+(e-.12)/.28*90);tk.style.opacity=.25;ss.textContent="Reading claim";ss.style.color="#AFA9EC"}
+ else if(e<.52){scan.setAttribute("opacity",0);tk.style.opacity=1;tk.setAttribute("transform",`translate(${176+(e-.4)/.12*(GX-176)} ${CY})`);ss.textContent="Checking against "+inr(RULES.SURVEY_THRESHOLD);ss.style.color="#EF9F27"}
+ else if(e<.86){const k=es((e-.52)/.34),q=p.getPointAtLength(L*k);p.style.strokeDashoffset=L*(1-k);tk.setAttribute("transform",`translate(${Math.min(q.x,410)} ${q.y})`);tr.setAttribute("fill",c);ss.textContent=su?"Surveyor path: 24 h clock started":"Fast path: handler decides";ss.style.color=c;(su?sT:fT).setAttribute("fill",c)}
+ else tk.style.opacity=Math.max(0,1-(e-.86)/.14);
+ if(e>=1){t0=ts;hi=(hi+1)%am.length}requestAnimationFrame(fr)}
+if(RM){lu.style.strokeDashoffset=0;ld.style.strokeDashoffset=0;tk.style.opacity=0;ss.textContent="Fast path or surveyor path"}else requestAnimationFrame(fr);
+/* view 1 */
+const LY=[["Request",[["","Request","app, garage portal, agent","l"],["gin","3 Guardrails: in","sign-in, PII masking, injection filter","c"]]],["AI capability",[["ctx","2 Context","policy wording (RAG), claims core","a"],["gw","4 Gateway","router, failover, cost per claim","a"],["mod","1 The model","LLM, document AI, vision","a"]]],["Decision",[["gout","3 Guardrails: out","claim-file format, citations","c"],["act","5 Actions, with a person","handler or surveyor approves","s"]]],["Result",[["","Result","decision written to the claims core","l"]]]];
+const LC={l:["--lat-s","--lat","Request and result"],a:["--ai-s","--ai","AI capability"],c:["--fast-s","--fast","Control the business owns"],s:["--sur-s","--sur","A person decides"]},PC={30:["--fast-s","--fast","Live by day 30"],60:["--sur-s","--sur","By day 60"],90:["--ai-s","--ai","By day 90"],0:["--lat-s","--lat","After day 90"]},V=n=>"var("+n+")";
+function arch(m){const el=$("arch");el.innerHTML="";LY.forEach(([n,bs],i)=>{const a=document.createElement("div");a.className="ln";a.textContent=n;a.style.gridRow=i+1;el.appendChild(a);const r=document.createElement("div");r.className="row";r.style.gridRow=i+1;
+ bs.forEach(([k,t,s,c])=>{const b=document.createElement("div"),g=k?(GO_LIVE[k]||0):null,cc=(m==="phase"&&k)?PC[g]:LC[c];b.className="box";b.style.background=V(cc[0]);b.style.borderColor=V(cc[1]);b.innerHTML="<b>"+t+"</b>"+(s?"<span>"+s+"</span>":"")+((m==="phase"&&k)?"<span> ("+(g?"day "+g:"after 90")+")</span>":"");r.appendChild(b)});el.appendChild(r)});
+ const bd=document.createElement("div"),wg=GO_LIVE.wat||0,bc=m==="phase"?PC[wg]:["--fast-s","--fast"];bd.className="band";bd.style.background=V(bc[0]);bd.style.borderColor=V(bc[1]);bd.innerHTML="<b>6 Watch and improve</b><ul><li>tracing and audit</li><li>eval sets, red teams</li><li>cost and speed</li><li>drift alerts</li><li>incident to eval case</li></ul>"+(m==="phase"?"<span class=\"small\">(day "+(wg||"after 90")+")</span>":"");el.appendChild(bd);
+ $("lg").innerHTML=(m==="phase"?[30,60,90,0].map(k=>PC[k]):Object.values(LC)).map(c=>'<span><i style="background:'+V(c[0])+";border-color:"+V(c[1])+'"></i>'+c[2]+"</span>").join("")}
+document.querySelectorAll(".tg button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));arch(b.dataset.m)}));arch("layer");
+/* try it */
+$("rl").textContent="Current rules: survey threshold "+inr(RULES.SURVEY_THRESHOLD)+", confidence floor "+RULES.CONFIDENCE_FLOOR.toFixed(2)+", fraud review at "+RULES.FRAUD_FLAG.toFixed(2)+".";
+let sel=null,busy=false;const pk=$("pk");
+SCENARIOS.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="cl";b.setAttribute("aria-pressed","false");b.innerHTML='<span class="ic" aria-hidden="true">'+s.icon+"</span><span><b>"+s.label+", "+inr(s.amount)+"</b><span>"+s.sub+"</span></span>";
+ b.addEventListener("click",()=>{if(busy)return;sel=s;pk.querySelectorAll(".cl").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("run").disabled=false;$("stt").textContent="Ready: "+s.file});pk.appendChild(b)});
+function decide(s){const lo=s.fields.filter(f=>f[2]<RULES.CONFIDENCE_FLOOR);
+ if(lo.length)return["resubmit","Handler asks the customer for a clearer document",lo.length+" field(s) fell below the confidence floor of "+RULES.CONFIDENCE_FLOOR.toFixed(2)+". The AI does not guess: the handler requests a resubmission and the claim waits."];
+ if(s.amount>=RULES.SURVEY_THRESHOLD)return["survey","Surveyor path: allocate a surveyor within 24 hours","The estimate of "+inr(s.amount)+" is at or above "+inr(RULES.SURVEY_THRESHOLD)+", so a licensed surveyor must assess it. The 24-hour allocation clock has started."+(s.risk>=RULES.FRAUD_FLAG?" The risk flag and its reasons travel with the file.":"")];
+ if(s.risk>=RULES.FRAUD_FLAG)return["review","Fraud review: a person checks the reasons","Risk score "+s.risk.toFixed(2)+" is at or above "+RULES.FRAUD_FLAG.toFixed(2)+". The claim is not rejected: a reviewer checks the reasons and decides."];
+ return["fast","Fast path: a decision-ready file for a handler","All fields are above the confidence floor, the clause is cited and no risk flags were raised. A handler reviews the file and decides."]}
+const col=c=>c>=.85?"var(--fast)":c>=RULES.CONFIDENCE_FLOOR?"var(--sig)":"var(--al)",W=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+$("run").addEventListener("click",async()=>{if(!sel||busy)return;busy=true;$("run").disabled=true;const s=sel,d=decide(s),c=$("con");
+ const st=(n,t,id)=>'<div class="sg pd" id="g'+n+'"><h4><i>'+n+"</i>"+t+'</h4><div id="'+id+'"></div></div>';
+ c.innerHTML=st(1,"Read the documents: "+s.file,"f")+st(2,"Check the policy wording","w")+st(3,"Score the risk","r")+st(4,"Route, and name who decides","o");
+ $("stt").textContent="Reading documents";$("g1").classList.remove("pd");
+ $("f").innerHTML=s.fields.map((f,i)=>'<div class="fd"><span>'+f[0]+": <b>"+f[1]+'</b></span><div class="bar"><i id="b'+i+'" style="width:0;background:'+col(f[2])+'"></i></div><span class="cf">'+f[2].toFixed(2)+"</span></div>").join("");
+ await W(80);s.fields.forEach((f,i)=>{$("b"+i).style.width=Math.round(f[2]*100)+"%"});await W(900);
+ $("stt").textContent="Checking the wording";$("g2").classList.remove("pd");$("w").innerHTML='<div class="rs'+(s.covered?" ok":"")+'">'+s.clause+"</div>";await W(800);
+ $("stt").textContent="Scoring the risk";$("g3").classList.remove("pd");const hi=s.risk>=RULES.FRAUD_FLAG;
+ $("r").innerHTML='<div class="fd"><span>Risk score</span><div class="bar"><i style="width:'+Math.round(s.risk*100)+"%;background:"+(hi?"var(--al)":"var(--fast)")+'"></i></div><span class="cf">'+s.risk.toFixed(2)+"</span></div>"+(s.reasons.length?s.reasons.map(x=>'<div class="rs fl">'+x+"</div>").join(""):'<div class="rs ok">No risk signals found.</div>');
+ await W(800);$("g4").classList.remove("pd");$("o").innerHTML='<div class="oc o-'+d[0]+'"><b>'+d[1]+"</b>"+d[2]+"</div>";
+ $("stt").textContent="Done. Pick another claim, or change the rules and run it again.";busy=false;$("run").disabled=false});
+})();
+</script>
+</body>
+</html>
